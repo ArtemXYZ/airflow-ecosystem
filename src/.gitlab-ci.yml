@@ -1,0 +1,19 @@
+stages:
+  - info
+  - deploy
+
+info:
+  stage: info
+  script:
+    - echo "Обработка модуля src..."
+
+deploy_src:
+  stage: deploy
+  tags:
+    - prognoz
+  only:
+    - master
+  script:
+    - echo "🔰 Starting deployment for src..."
+    - rsync -r --delete --exclude '*.MD' --exclude '*.yml' --exclude '__pycache__' src /opt/airflow/plugins
+    - echo "✅ Deployment completed successfully!"

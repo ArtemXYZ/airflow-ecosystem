@@ -1,0 +1,27 @@
+stages:
+  - triggers
+
+base:
+  stage: triggers
+  trigger:
+    include: base/.gitlab-ci.yml
+  rules:
+    - changes:
+        - base/**/*
+
+data_dags:
+  stage: triggers
+  trigger:
+    include: dags/.gitlab-ci.yml
+  rules:
+    - changes:
+        - dags/**/*        
+
+
+src:
+  stage: triggers
+  trigger:
+    include: src/.gitlab-ci.yml
+  rules:
+    - changes:
+        - src/**/*        

@@ -1,0 +1,19 @@
+stages:
+  - info
+  - deploy
+
+info:
+  stage: info
+  script:
+    - echo "Обработка модуля dags..."
+
+deploy_dags:
+  stage: deploy
+  tags:
+    - prognoz
+  only:
+    - master
+  script:
+    - echo "🔰 Starting deployment for dags..."
+    - rsync -r --delete --exclude '*.md' --exclude '*.yml' --exclude '__pycache__' dags /opt/airflow/dags
+    - echo "✅ Deployment completed successfully!"
